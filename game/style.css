@@ -1,0 +1,95 @@
+/* Emberfall Wilds — look and feel of the HUD. Same wood-and-ember palette as the world. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #1a2416; }
+body { font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif; color: #f3e9d2; }
+#stage { position: relative; width: 1280px; height: 800px; margin: 0 auto; overflow: hidden; background: #2c4423; }
+#game { display: block; width: 1280px; height: 800px; cursor: crosshair; }
+.hidden { display: none !important; }
+
+/* ---- HUD ---- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#topbar {
+  position: absolute; top: 10px; left: 12px; right: 12px;
+  display: flex; gap: 18px; align-items: baseline;
+  font-weight: bold; text-shadow: 0 2px 3px rgba(0,0,0,.8);
+}
+#day-label { font-size: 22px; color: #ffd98a; }
+#time-label { font-size: 16px; color: #e8f0d8; }
+#weather-label { font-size: 14px; color: #bcd6ff; }
+#objective { margin-left: auto; font-size: 13px; font-weight: normal; color: #d8e6c0; font-style: italic; }
+
+#bars { position: absolute; top: 44px; left: 12px; width: 260px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.bar-name { width: 52px; font-size: 13px; font-weight: bold; text-shadow: 0 1px 2px rgba(0,0,0,.9); }
+.bar { flex: 1; height: 16px; background: rgba(0,0,0,.55); border: 2px solid rgba(255,255,255,.35); border-radius: 8px; overflow: hidden; }
+.fill { height: 100%; transition: width .25s ease; }
+.fill.health { background: linear-gradient(#ff7a5c, #d43d1e); }
+.fill.hunger { background: linear-gradient(#ffc95e, #e08a12); }
+.bar-num { width: 30px; font-size: 13px; font-weight: bold; text-shadow: 0 1px 2px rgba(0,0,0,.9); }
+
+#inventory {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  display: flex; gap: 8px; pointer-events: none;
+}
+.slot {
+  width: 74px; padding: 6px 4px 5px; text-align: center;
+  background: rgba(20, 26, 14, .78); border: 2px solid #8a6b3f; border-radius: 8px;
+}
+.slot .icon { font-size: 22px; line-height: 1; }
+.slot .name { font-size: 11px; color: #e8dcc0; margin-top: 2px; }
+.slot .count { font-size: 16px; font-weight: bold; color: #ffd98a; }
+
+#craft-panel {
+  position: absolute; right: 12px; top: 44px; width: 250px;
+  background: rgba(20, 26, 14, .88); border: 2px solid #8a6b3f; border-radius: 10px;
+  padding: 10px 12px; pointer-events: auto;
+}
+.craft-title { font-size: 16px; font-weight: bold; color: #ffd98a; margin-bottom: 8px; }
+.craft-hint { font-size: 11px; color: #b9c4a4; font-weight: normal; }
+.craft-item { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-top: 1px solid rgba(255,255,255,.12); }
+.craft-item .c-icon { font-size: 20px; width: 26px; text-align: center; }
+.craft-item .c-body { flex: 1; }
+.craft-item .c-name { font-size: 14px; font-weight: bold; }
+.craft-item .c-desc { font-size: 11px; color: #b9c4a4; }
+.craft-item .c-cost { font-size: 11px; color: #ffd98a; }
+.craft-item button {
+  background: #c96a1e; color: #fff; border: 1px solid #8a4d12; border-radius: 6px;
+  padding: 5px 10px; font-weight: bold; cursor: pointer; font-family: inherit;
+}
+.craft-item button:disabled { background: #5a5348; border-color: #444; color: #aaa; cursor: not-allowed; }
+.craft-item button:hover:not(:disabled) { background: #e07f28; }
+
+#messages {
+  position: absolute; left: 12px; bottom: 96px; width: 340px;
+  font-size: 14px; text-shadow: 0 1px 2px rgba(0,0,0,.9);
+}
+#messages div { margin-top: 3px; color: #f3e9d2; }
+#messages div.good { color: #a5e08a; }
+#messages div.bad { color: #ff9a7a; }
+
+#controls-hint {
+  position: absolute; right: 12px; bottom: 12px; font-size: 12px; color: #d8e6c0;
+  text-shadow: 0 1px 2px rgba(0,0,0,.9); text-align: right;
+}
+
+/* ---- Title / game over ---- */
+#title-screen, #gameover-screen {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  background: radial-gradient(ellipse at center, rgba(30,48,22,.82), rgba(8,12,6,.94));
+}
+#title-screen h1, #gameover-screen h1 {
+  font-size: 52px; letter-spacing: 4px; color: #ffb347;
+  text-shadow: 0 0 24px rgba(255,140,40,.55), 0 3px 0 rgba(0,0,0,.6);
+}
+#gameover-screen h1 { color: #ff6a4a; }
+.tagline { font-size: 18px; color: #d8e6c0; margin-top: 8px; font-style: italic; }
+.intro { font-size: 16px; line-height: 1.6; margin: 22px 0; color: #f3e9d2; }
+.keys { font-size: 13px; color: #b9c4a4; margin-top: 18px; }
+#start-btn, #restart-btn {
+  font-family: inherit; font-size: 20px; font-weight: bold; color: #fff;
+  background: #c96a1e; border: 2px solid #ffb347; border-radius: 10px;
+  padding: 12px 34px; cursor: pointer; box-shadow: 0 4px 0 #7a3d0c;
+}
+#start-btn:hover, #restart-btn:hover { background: #e07f28; }
+#gameover-stats { font-size: 18px; margin: 18px 0; color: #f3e9d2; line-height: 1.7; }
