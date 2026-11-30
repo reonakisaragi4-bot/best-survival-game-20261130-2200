@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Wilds — a survival game</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="topbar">
+      <span id="day-label">Day 1</span>
+      <span id="time-label">Morning</span>
+      <span id="weather-label"></span>
+      <span id="objective">Gather by day. Build before night. Survive.</span>
+    </div>
+    <div id="bars">
+      <div class="bar-row"><span class="bar-name">Health</span><div class="bar"><div id="health-fill" class="fill health"></div></div><span id="health-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-name">Hunger</span><div class="bar"><div id="hunger-fill" class="fill hunger"></div></div><span id="hunger-num" class="bar-num">100</span></div>
+    </div>
+    <div id="inventory"></div>
+    <div id="craft-panel" class="hidden">
+      <div class="craft-title">Craft &amp; Build <span class="craft-hint">(C to close)</span></div>
+      <div id="craft-list"></div>
+    </div>
+    <div id="messages"></div>
+    <div id="controls-hint">WASD move · Click gather / fight · Space swing · E eat · C craft · M mute</div>
+  </div>
+
+  <div id="title-screen">
+    <h1>EMBERFALL WILDS</h1>
+    <p class="tagline">A tiny survival game in a wild valley</p>
+    <p class="intro">Chop wood. Crack stone. Pick berries. Raise a campfire before dark —<br>
+    because when the sun goes down, the ember wolves come out to hunt.</p>
+    <button id="start-btn">Begin Day 1</button>
+    <p class="keys">WASD / arrows to move · Click to gather, chop and fight · Space to swing your axe · E to eat · C to craft</p>
+  </div>
+
+  <div id="gameover-screen" class="hidden">
+    <h1>THE WILD CLAIMS YOU</h1>
+    <p id="gameover-stats"></p>
+    <button id="restart-btn">Try Again (R)</button>
+  </div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
